@@ -1,0 +1,40 @@
+# 개인 설정: 모니터, 탄창 위치, 저장 폴더(PC 사용자 이름이 들어간 경로), 감도 등. 앱이 자동으로 만들어요
+config/local.yaml
+
+# 설명 문서 (올리지 않기로 함)
+README.md
+
+# 블리자드 랭크 엠블럼 (저작권: 블리자드). 원본과 앱이 쓰는 축소본 모두
+tier_images/
+src/ow_aim/assets/tiers/
+
+# 파이썬 가상환경, 캐시, 설치 정보
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+build/
+dist/
+
+# 녹화, 분석 결과, 적 학습 자료와 모델 (보통 프로젝트 밖에 있지만 혹시 들어와도 안 올라가게)
+*.mkv
+*.mp4
+*.meta.json
+*.analysis/
+enemy_data/
+models/
+runs/
+*.pt
+*.onnx
+*.torchscript
+*.log
+
+# 에디터, 운영체제, Claude Code 개인 설정
+.vscode/
+.idea/
+.claude/settings.local.json
+Thumbs.db
+desktop.ini
+.DS_Store

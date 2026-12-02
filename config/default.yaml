@@ -1,0 +1,42 @@
+# OW_aim_analysis 기본 설정.
+# 사용자별 값(선택한 모니터, 측정한 탄창 영역, 적용된 OBS 설정 등)은 config/local.yaml 에 저장되고 이 값을 덮어쓴다.
+
+layout:
+  fov_horizontal: 103
+  # 녹화할 시야각의 기준: FHD(1920x1080)에서 화면 정중앙 1000x640.
+  # 다른 해상도에서는 같은 시야각이 되도록 크기와 위치를 다시 계산한다 (core/layout.py).
+  reference_main:
+    resolution: [1920, 1080]
+    size: [1000, 640]
+  main_fov_coverage_deg: [66, 46]   # 참고용 (실제 값은 reference_main에서 유도: 약 66.4 x 45.5)
+  ammo_margin: 0                    # main 아래 여백(px)
+  ammo_by_resolution: {}            # "1920x1080": [x, y, w, h]  (탄창 영역 지정 화면에서 채움)
+
+obs:
+  host: localhost
+  port: 4455
+  profile: OW_aim_analysis
+  scene: OW_aim_analysis
+  input_name: OW_aim_capture
+  capture:
+    method: game_capture            # game_capture | window_capture
+    window: "Overwatch:TankWindowClass:Overwatch.exe"
+
+record:
+  fps: auto                         # auto = 게임 모니터 주사율과 동일. 숫자로 지정하면 고정
+  format: mkv
+  encoder: obs_nvenc_hevc_tex       # obs_nvenc_hevc_tex | obs_nvenc_h264_tex | obs_x264
+  cqp: 24                           # 낮을수록 고화질 (18~30)
+  preset: p5
+  directory: null                   # null = 사용자 동영상 폴더\OW_aim
+  filename_format: "OW_%CCYY-%MM-%DD_%hh-%mm-%ss"
+  drop_warning_ratio: 0.05
+
+aim:
+  sensitivity: null                 # 게임 안 감도 (솔저: 76에 쓰는 값). 감도 추천과 한 바퀴 거리 계산에만 써요
+  dpi: null                         # 마우스 DPI
+
+app:
+  hotkey: F9
+  sounds: true
+  monitor: null                     # 선택한 게임 모니터 (마법사에서 저장)
